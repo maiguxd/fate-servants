@@ -1,3 +1,5 @@
+// GitHub Pages no permite la cabecera anti-marcos: si otra web mete la página en un iframe, no se muestra.
+if (window.top !== window.self) document.documentElement.hidden = true;
 (() => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
