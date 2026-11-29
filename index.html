@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fate: Servants · Add-on de Minecraft Bedrock · MaiguxD</title>
+<meta name="description" content="Add-on de Minecraft Bedrock donde tu Servant pelea como en el anime: cada golpe se prepara, impacta y se recupera. Saber, Lancer y Archer. Próximamente.">
+<meta name="theme-color" content="#101d5c">
+<link rel="preload" href="fonts/shippori-mincho-b1-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="MaiguxD, inicio">Maigu<span>xD</span></a>
+  <nav aria-label="Secciones">
+    <a href="#golpe">El golpe</a>
+    <a href="#servants">Servants</a>
+    <a href="#choque">Choque</a>
+    <a href="#master">Master</a>
+  </nav>
+  <a class="barra__estado" href="#pronto">Próximamente</a>
+</header>
+
+<main>
+
+<section class="portada" id="inicio" aria-labelledby="titulo">
+  <div class="portada__texto">
+    <h1 id="titulo">Fate:<br>Servants</h1>
+    <p class="portada__lede">Un add-on de Minecraft Bedrock donde tu Servant pelea como en el anime. Cada golpe se prepara, impacta y se recupera, y el daño cae justo en el fotograma en que llega la espada.</p>
+    <p class="portada__meta">
+      <span class="sello">En desarrollo · Próximamente</span>
+      <span>Saber, Lancer y Archer</span>
+      <span>Bedrock 1.21.80 o más reciente</span>
+    </p>
+    <a class="boton" href="#golpe">
+      Ver el golpe
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+    </a>
+  </div>
+  <figure class="portada__figura trio">
+    <img class="trio__lancer" src="img/lancer-guardia.png" width="614" height="500" alt="Lancer en guardia baja con la lanza roja Gáe Bolg.">
+    <img class="trio__archer" src="img/archer-guardia.png" width="713" height="766" alt="Archer con abrigo rojo y las espadas gemelas Kanshou y Bakuya.">
+    <img class="trio__saber" src="img/saber-guardia.png" width="391" height="803" alt="Saber en guardia con la espada a dos manos.">
+  </figure>
+  <div class="corte" aria-hidden="true"></div>
+</section>
+
+<section class="golpe" id="golpe" aria-labelledby="golpe-titulo">
+  <div class="golpe__escena">
+    <h2 id="golpe-titulo" class="golpe__titulo">Un tajo de Saber, fotograma a fotograma</h2>
+    <div class="golpe__marco">
+      <canvas class="golpe__chispas" aria-hidden="true"></canvas>
+      <div class="golpe__destello" aria-hidden="true"></div>
+      <figure class="fase" data-fase="0">
+        <img src="img/tajo-1.png" width="393" height="819" alt="Saber en guardia.">
+        <figcaption><strong>Guardia</strong><span>Espera al rival. Se mueve poco.</span></figcaption>
+      </figure>
+      <figure class="fase" data-fase="1">
+        <img src="img/tajo-2.png" width="343" height="819" alt="Saber recoge la espada atrás para cargar el tajo.">
+        <figcaption><strong>Preparación</strong><span>8 ticks. El golpe se ve venir.</span></figcaption>
+      </figure>
+      <figure class="fase fase--impacto" data-fase="2">
+        <img src="img/tajo-3.png" width="968" height="822" alt="Saber lanza el tajo con el brazo extendido.">
+        <figcaption><strong>Impacto</strong><span>1 tick. Aquí cae el daño: 9. Todo se congela un instante.</span></figcaption>
+      </figure>
+      <figure class="fase" data-fase="3">
+        <img src="img/tajo-4.png" width="674" height="815" alt="Saber termina el tajo con la espada pasada al otro lado.">
+        <figcaption><strong>Recuperación</strong><span>10 ticks. Ahora es vulnerable.</span></figcaption>
+      </figure>
+    </div>
+    <div class="ticks" aria-hidden="true">
+      <div class="ticks__fila"></div>
+      <p class="ticks__leyenda"><span>Preparación</span><span>Impacto</span><span>Recuperación</span><span>20 ticks = 1 segundo</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="servants" id="servants" aria-labelledby="servants-titulo">
+  <div class="cabeza">
+    <h2 id="servants-titulo">Tres Servants, tres formas de pelear</h2>
+    <p>Las cifras son las del add-on. La fuerza decide quién gana un forcejeo y quién puede esquivar.</p>
+  </div>
+
+  <article class="hoja" style="--fuerza:5; --vida:80">
+    <img class="hoja__retrato" src="img/saber-excalibur.png" width="382" height="834" alt="Saber alza Excalibur al cielo." loading="lazy">
+    <div class="hoja__nombre">
+      <h3><img class="hoja__icono" src="img/invocar_saber.png" width="16" height="16" alt="">Saber</h3>
+      <p>Golpes pesados y precisos. Casi quieta, espera y corta.</p>
+    </div>
+    <dl class="hoja__stats">
+      <div><dt>Fuerza</dt><dd><span class="bloques" aria-hidden="true"></span>5</dd></div>
+      <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>80</dd></div>
+    </dl>
+    <div class="hoja__ataques">
+      <h4>Ataques</h4>
+      <p>Tajo horizontal · Tajo descendente · Estocada con embestida</p>
+    </div>
+    <ul class="hoja__habilidades">
+      <li><strong>Estallido de maná</strong> Se lanza sobre el rival y lo manda por los aires.</li>
+      <li><strong>Strike Air</strong> Una ráfaga de viento en línea recta de 16 bloques.</li>
+      <li><strong>Excalibur</strong> Un haz de luz de 20 bloques y 30 de daño. Solo contra Servants: de lejos o cuando le queda menos del 40 % de vida.</li>
+      <li><strong>Guardia</strong> Bloquea Gáe Bolg el 30 % de las veces, aunque recibe el 70 % del daño.</li>
+    </ul>
+  </article>
+
+  <article class="hoja" style="--fuerza:3; --vida:64">
+    <img class="hoja__retrato" src="img/lancer-gae-bolg.png" width="548" height="436" alt="Lancer lanza la estocada de Gáe Bolg." loading="lazy">
+    <div class="hoja__nombre">
+      <h3><img class="hoja__icono" src="img/invocar_lancer.png" width="16" height="16" alt="">Lancer</h3>
+      <p>Rápido y con más alcance. Rodea al rival y esquiva.</p>
+    </div>
+    <dl class="hoja__stats">
+      <div><dt>Fuerza</dt><dd><span class="bloques" aria-hidden="true"></span>3</dd></div>
+      <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>64</dd></div>
+    </dl>
+    <div class="hoja__ataques">
+      <h4>Ataques</h4>
+      <p>Estocada · Ráfaga de tres estocadas · Barrido giratorio</p>
+    </div>
+    <ul class="hoja__habilidades">
+      <li><strong>Salto del Cazador</strong> Salta cuatro bloques y medio y cae sobre el rival.</li>
+      <li><strong>Runas</strong> Se cura 10 y gana velocidad 5 s. Las usa de lejos o cuando baja del 70 % de vida.</li>
+      <li><strong>Gáe Bolg</strong> 28 de daño. No se puede esquivar ni parar cruzando armas.</li>
+    </ul>
+  </article>
+
+  <article class="hoja" style="--fuerza:4; --vida:70">
+    <img class="hoja__retrato" src="img/archer-caladbolg.png" width="308" height="725" alt="Archer tensa el arco para disparar Caladbolg II." loading="lazy">
+    <div class="hoja__nombre">
+      <h3><img class="hoja__icono" src="img/invocar_archer.png" width="16" height="16" alt="">Archer</h3>
+      <p>Espadas gemelas de cerca, arco de lejos.</p>
+    </div>
+    <dl class="hoja__stats">
+      <div><dt>Fuerza</dt><dd><span class="bloques" aria-hidden="true"></span>4</dd></div>
+      <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>70</dd></div>
+    </dl>
+    <div class="hoja__ataques">
+      <h4>Ataques</h4>
+      <p>Cortes cruzados · Giro gemelo · Flecha a 16 bloques</p>
+    </div>
+    <ul class="hoja__habilidades">
+      <li><strong>Caladbolg II</strong> Una flecha taladro de 24 bloques que explota en el primer impacto: 22 de daño y 12 alrededor.</li>
+      <li><strong>Rho Aias</strong> Siete pétalos de luz que se abren solos ante Excalibur o Gáe Bolg. Solo pasa el 20 % del daño.</li>
+      <li><strong>Unlimited Blade Works</strong> Una lluvia de espadas que caen y se clavan alrededor del rival.</li>
+    </ul>
+  </article>
+</section>
+
+<div class="tajo tajo--servants-choque" aria-hidden="true"></div>
+
+<section class="choque" id="choque" aria-labelledby="choque-titulo">
+  <div class="cabeza">
+    <h2 id="choque-titulo">Cuando dos golpes se cruzan</h2>
+    <p>Si los impactos de dos Servants caen con 6 ticks (0,3 s) o menos de diferencia, nadie recibe daño: las armas chocan y empieza el forcejeo. Mueve el control y míralo.</p>
+  </div>
+
+  <div class="ventana" data-diferencia="3">
+    <canvas class="ventana__chispas" aria-hidden="true"></canvas>
+    <div class="ventana__destello" aria-hidden="true"></div>
+    <div class="ventana__pistas" aria-hidden="true">
+      <div class="pista"><span>Saber</span><div class="pista__linea"><i class="marca-impacto marca-impacto--a"></i><b class="zona"></b></div></div>
+      <div class="pista"><span>Lancer</span><div class="pista__linea"><i class="marca-impacto marca-impacto--b"></i></div></div>
+    </div>
+    <label class="ventana__control">
+      <span>Diferencia entre los dos impactos: <output id="dif-salida">3 ticks</output></span>
+      <input type="range" id="dif" min="0" max="12" step="1" value="3">
+    </label>
+    <p class="ventana__resultado" aria-live="polite">
+      <strong data-res="titulo">Choque</strong>
+      <span data-res="texto">Forcejeo de 2 segundos. Gana el más fuerte: Saber (5 contra 3). Lancer sale despedido, recibe 3 de daño y queda aturdido 1 segundo.</span>
+    </p>
+  </div>
+
+  <div class="esquive">
+    <h3>Quién puede esquivar</h3>
+    <p>Solo el Servant que tiene 2 puntos de fuerza o más por debajo de su rival, con un 40 % de probabilidad.</p>
+    <table>
+      <caption class="oculto">Quién esquiva a quién</caption>
+      <thead><tr><th scope="col">Ataca ↓ · Defiende →</th><th scope="col">Saber</th><th scope="col">Lancer</th><th scope="col">Archer</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Saber (5)</th><td class="nada">—</td><td class="si">Esquiva</td><td>No</td></tr>
+        <tr><th scope="row">Lancer (3)</th><td>No</td><td class="nada">—</td><td>No</td></tr>
+        <tr><th scope="row">Archer (4)</th><td>No</td><td>No</td><td class="nada">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="tajo tajo--choque-master" aria-hidden="true"></div>
+
+<section class="master" id="master" aria-labelledby="master-titulo">
+  <div class="cabeza">
+    <h2 id="master-titulo">Tú eres el Master</h2>
+    <p>Un Servant por Master. Lo invocas con su objeto, te sigue a todas partes y pelea a tu lado.</p>
+  </div>
+  <article class="orden">
+    <img class="orden__icono" src="img/prana.png" width="16" height="16" alt="">
+    <div class="orden__nombre">
+      <h3>Transferencia de prana</h3>
+      <p>Cura a tu Servant. Si no te llega el prana, pagas con tus corazones.</p>
+    </div>
+    <dl class="orden__datos">
+      <div><dt>Cura</dt><dd>20</dd></div>
+      <div><dt>Alcance</dt><dd>16 bloques</dd></div>
+      <div><dt>Coste</dt><dd>30 de 100 prana</dd></div>
+      <div><dt>Recarga</dt><dd>2 prana por segundo</dd></div>
+    </dl>
+  </article>
+  <article class="orden">
+    <img class="orden__icono" src="img/orden_retirada.png" width="16" height="16" alt="">
+    <div class="orden__nombre">
+      <h3>Orden de retirada</h3>
+      <p>Deja lo que esté haciendo, corre hacia ti e ignora el combate.</p>
+    </div>
+    <dl class="orden__datos">
+      <div><dt>Dura</dt><dd>5 s</dd></div>
+      <div><dt>Espera</dt><dd>10 s</dd></div>
+    </dl>
+  </article>
+  <article class="orden">
+    <svg class="orden__icono orden__espada" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 1h2v2l-8 8-2-2zM3 10l3 3-1 1-1-1-2 2-1-1 2-2-1-1z" fill="currentColor" shape-rendering="crispEdges"/></svg>
+    <div class="orden__nombre">
+      <h3>Atacar tú mismo</h3>
+      <p>Puedes pegar al Servant enemigo, pero con riesgo de darle al tuyo.</p>
+    </div>
+    <dl class="orden__datos">
+      <div><dt>Riesgo</dt><dd>30 %</dd></div>
+      <div><dt>Si el tuyo está a</dt><dd>3 bloques o menos</dd></div>
+      <div><dt>Tu Servant recibe</dt><dd>la mitad del golpe</dd></div>
+    </dl>
+  </article>
+</section>
+
+<div class="tajo tajo--master-pronto" aria-hidden="true"></div>
+
+<section class="pronto" id="pronto" aria-labelledby="pronto-titulo">
+  <h2 id="pronto-titulo">Próximamente</h2>
+  <p class="pronto__lede">El combate y las habilidades de los tres Servants ya están hechos. Antes de publicarlo faltan dos cosas:</p>
+  <ul class="pronto__lista">
+    <li><span class="hecho">Hecho</span> Combate con choque, forcejeo y esquive</li>
+    <li><span class="hecho">Hecho</span> Habilidades de Saber, Lancer y Archer</li>
+    <li><span class="falta">Falta</span> Probarlo a fondo dentro del juego</li>
+    <li><span class="falta">Falta</span> El permiso de los autores de los skins de los Servants</li>
+  </ul>
+  <p class="pronto__otro">Mientras tanto, puedes jugar el otro add-on de MaiguxD.</p>
+  <a class="boton boton--oro" href="https://maiguxd.github.io/AlgoTeEscucha/">
+    Jugar Algo te escucha
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+  </a>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p class="pie__firma">Hecho por <strong>MaiguxD</strong></p>
+  <p class="pie__creditos">Skins de los Servants, de Planet Minecraft:
+    <a href="https://www.planetminecraft.com/skin/artoria-pendragon-saber-fate/">Saber</a>,
+    <a href="https://www.planetminecraft.com/skin/cu-chulainn-fate/">Lancer</a> y
+    <a href="https://www.planetminecraft.com/skin/archer-emiya-fgo/">Archer</a>.
+    Todo el mérito de los skins es de sus autores; si alguno pide quitarlo, se quita.</p>
+  <p>Proyecto fan sin fines comerciales. Fate/stay night y sus personajes pertenecen a TYPE-MOON. No es un producto oficial de Minecraft ni está aprobado por Mojang o Microsoft.</p>
+</footer>
+
+</body>
+</html>
