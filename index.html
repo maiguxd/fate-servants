@@ -83,17 +83,18 @@
 <section class="servants" id="servants" aria-labelledby="servants-titulo">
   <div class="cabeza">
     <h2 id="servants-titulo">Tres Servants, tres formas de pelear</h2>
-    <p>Las cifras son las del add-on. La fuerza decide quién gana un forcejeo y quién puede esquivar.</p>
+    <p>Las cifras son las del add-on. La fuerza decide el daño y quién gana un forcejeo; la agilidad, la velocidad y quién puede esquivar. Todas las cifras van sobre 10.</p>
   </div>
 
-  <article class="hoja" style="--fuerza:5; --vida:80">
+  <article class="hoja" style="--vida:80">
     <img class="hoja__retrato" src="img/saber-excalibur.png" width="382" height="834" alt="Saber alza Excalibur al cielo." loading="lazy">
     <div class="hoja__nombre">
       <h3><img class="hoja__icono" src="img/invocar_saber.png" width="16" height="16" alt="">Saber</h3>
       <p>Golpes pesados y precisos. Casi quieta, espera y corta.</p>
     </div>
     <dl class="hoja__stats">
-      <div><dt>Fuerza</dt><dd><span class="bloques" aria-hidden="true"></span>5</dd></div>
+      <div><dt>Fuerza</dt><dd><span class="bloques" style="--fuerza:4" aria-hidden="true"></span>8</dd></div>
+      <div><dt>Agilidad</dt><dd><span class="bloques" style="--fuerza:3" aria-hidden="true"></span>6</dd></div>
       <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>80</dd></div>
     </dl>
     <div class="hoja__ataques">
@@ -101,52 +102,56 @@
       <p>Tajo horizontal · Tajo descendente · Estocada con embestida</p>
     </div>
     <ul class="hoja__habilidades">
-      <li><strong>Estallido de maná</strong> Se lanza sobre el rival y lo manda por los aires.</li>
-      <li><strong>Strike Air</strong> Una ráfaga de viento en línea recta de 16 bloques.</li>
+      <li><strong>Estallido de maná</strong> Se lanza sobre el rival y lo manda por los aires: 18 de daño.</li>
+      <li><strong>Strike Air</strong> Una ráfaga de viento en línea recta de 16 bloques: 10 de daño.</li>
       <li><strong>Excalibur</strong> Un haz de luz de 20 bloques y 30 de daño. Solo contra Servants: de lejos o cuando le queda menos del 40 % de vida.</li>
-      <li><strong>Guardia</strong> Bloquea Gáe Bolg el 30 % de las veces, aunque recibe el 70 % del daño.</li>
+      <li><strong>Guardia</strong> Bloquea Gáe Bolg el 36 % de las veces, aunque recibe el 70 % del daño. También para las espadas y flechas de Archer y recibe el 40 %.</li>
     </ul>
   </article>
 
-  <article class="hoja" style="--fuerza:3; --vida:64">
+  <article class="hoja" style="--vida:80">
     <img class="hoja__retrato" src="img/lancer-gae-bolg.png" width="548" height="436" alt="Lancer lanza la estocada de Gáe Bolg." loading="lazy">
     <div class="hoja__nombre">
       <h3><img class="hoja__icono" src="img/invocar_lancer.png" width="16" height="16" alt="">Lancer</h3>
       <p>Rápido y con más alcance. Rodea al rival y esquiva.</p>
     </div>
     <dl class="hoja__stats">
-      <div><dt>Fuerza</dt><dd><span class="bloques" aria-hidden="true"></span>3</dd></div>
-      <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>64</dd></div>
+      <div><dt>Fuerza</dt><dd><span class="bloques" style="--fuerza:4" aria-hidden="true"></span>8</dd></div>
+      <div><dt>Agilidad</dt><dd><span class="bloques" style="--fuerza:5" aria-hidden="true"></span>10</dd></div>
+      <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>80</dd></div>
     </dl>
     <div class="hoja__ataques">
       <h4>Ataques</h4>
       <p>Estocada · Ráfaga de tres estocadas · Barrido giratorio</p>
     </div>
     <ul class="hoja__habilidades">
-      <li><strong>Salto del Cazador</strong> Salta cuatro bloques y medio y cae sobre el rival.</li>
+      <li><strong>Salto del Cazador</strong> Salta y cae sobre el rival: 14 de daño.</li>
       <li><strong>Runas</strong> Se cura 10 y gana velocidad 5 s. Las usa de lejos o cuando baja del 70 % de vida.</li>
-      <li><strong>Gáe Bolg</strong> 28 de daño. No se puede esquivar ni parar cruzando armas.</li>
+      <li><strong>Gáe Bolg</strong> 33 de daño. No se puede esquivar ni parar cruzando armas.</li>
+      <li><strong>Desvío</strong> Desvía con la lanza las espadas y flechas de Archer y recibe el 40 %.</li>
     </ul>
   </article>
 
-  <article class="hoja" style="--fuerza:4; --vida:70">
+  <article class="hoja" style="--vida:80">
     <img class="hoja__retrato" src="img/archer-caladbolg.png" width="308" height="725" alt="Archer tensa el arco para disparar Caladbolg II." loading="lazy">
     <div class="hoja__nombre">
       <h3><img class="hoja__icono" src="img/invocar_archer.png" width="16" height="16" alt="">Archer</h3>
       <p>Espadas gemelas de cerca, arco de lejos.</p>
     </div>
     <dl class="hoja__stats">
-      <div><dt>Fuerza</dt><dd><span class="bloques" aria-hidden="true"></span>4</dd></div>
-      <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>70</dd></div>
+      <div><dt>Fuerza</dt><dd><span class="bloques" style="--fuerza:2" aria-hidden="true"></span>4</dd></div>
+      <div><dt>Agilidad</dt><dd><span class="bloques" style="--fuerza:3" aria-hidden="true"></span>6</dd></div>
+      <div><dt>Vida</dt><dd><span class="vida" aria-hidden="true"></span>80</dd></div>
     </dl>
     <div class="hoja__ataques">
       <h4>Ataques</h4>
       <p>Cortes cruzados · Giro gemelo · Flecha a 16 bloques</p>
     </div>
     <ul class="hoja__habilidades">
-      <li><strong>Caladbolg II</strong> Una flecha taladro de 24 bloques que explota en el primer impacto: 22 de daño y 12 alrededor.</li>
-      <li><strong>Rho Aias</strong> Siete pétalos de luz que se abren solos ante Excalibur o Gáe Bolg. Solo pasa el 20 % del daño.</li>
-      <li><strong>Unlimited Blade Works</strong> Una lluvia de espadas que caen y se clavan alrededor del rival.</li>
+      <li><strong>Caladbolg II</strong> Una flecha taladro de 24 bloques que explota en el primer impacto: 17 de daño y 12 alrededor.</li>
+      <li><strong>Rho Aias</strong> Siete pétalos de luz que se abren solos ante Excalibur o Gáe Bolg. Solo pasa el 20 % del daño. Gasta 40 de maná.</li>
+      <li><strong>Proyección defensiva</strong> Con maná, se aparta o para el golpe con espadas proyectadas y recibe el 35 %.</li>
+      <li><strong>Unlimited Blade Works</strong> Lleva a los dos a un desierto de espadas aparte, las lanza contra el rival y termina con una lluvia que puede dejarlo en el suelo.</li>
     </ul>
   </article>
 </section>
@@ -172,20 +177,20 @@
     </label>
     <p class="ventana__resultado" aria-live="polite">
       <strong data-res="titulo">Choque</strong>
-      <span data-res="texto">Forcejeo de 2 segundos. Gana el más fuerte: Saber (5 contra 3). Lancer sale despedido, recibe 3 de daño y queda aturdido 1 segundo.</span>
+      <span data-res="texto">Forcejeo de 2 segundos. Gana el más fuerte; Saber y Lancer tienen los dos 8, así que se decide al azar. El que pierde sale despedido, recibe 3 de daño y queda aturdido 1 segundo.</span>
     </p>
   </div>
 
   <div class="esquive">
     <h3>Quién puede esquivar</h3>
-    <p>Solo el Servant que tiene 2 puntos de fuerza o más por debajo de su rival, con un 40 % de probabilidad.</p>
+    <p>Solo el Servant con al menos 2 puntos más de agilidad que quien le ataca, con un 40 % de base que la suerte sube o baja. Lancer lo tiene en un 34 %.</p>
     <table>
       <caption class="oculto">Quién esquiva a quién</caption>
       <thead><tr><th scope="col">Ataca ↓ · Defiende →</th><th scope="col">Saber</th><th scope="col">Lancer</th><th scope="col">Archer</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Saber (5)</th><td class="nada">—</td><td class="si">Esquiva</td><td>No</td></tr>
-        <tr><th scope="row">Lancer (3)</th><td>No</td><td class="nada">—</td><td>No</td></tr>
-        <tr><th scope="row">Archer (4)</th><td>No</td><td>No</td><td class="nada">—</td></tr>
+        <tr><th scope="row">Saber (6)</th><td class="nada">—</td><td class="si">Esquiva</td><td>No</td></tr>
+        <tr><th scope="row">Lancer (10)</th><td>No</td><td class="nada">—</td><td>No</td></tr>
+        <tr><th scope="row">Archer (6)</th><td>No</td><td class="si">Esquiva</td><td class="nada">—</td></tr>
       </tbody>
     </table>
   </div>

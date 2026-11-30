@@ -147,7 +147,7 @@ if (window.top !== window.self) document.documentElement.hidden = true;
     if (choque) {
       ventana.removeAttribute('data-golpe');
       titulo.textContent = 'Choque';
-      texto.textContent = 'Nadie recibe daño. Forcejeo de 2 segundos y gana el más fuerte: Saber (5 contra 3). Lancer sale despedido, recibe 3 de daño y queda aturdido 1 segundo.';
+      texto.textContent = 'Nadie recibe daño. Forcejeo de 2 segundos y gana el más fuerte; Saber y Lancer empatan a 8, así que se decide al azar. El que pierde recibe 3 de daño y queda aturdido 1 segundo.';
     } else {
       ventana.setAttribute('data-golpe', '');
       titulo.textContent = 'Golpe limpio';
